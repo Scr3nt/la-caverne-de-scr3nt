@@ -1,99 +1,72 @@
-name: Synchroniser le site public
+name: Sauvegarder la version publiée
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - .github/workflows/sync-site.yml
+      - .github/site-v33.sha256
 
 permissions:
   contents: write
 
 jobs:
-  synchroniser:
+  sauvegarde:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
-
-      - name: Télécharger le site et ses jaquettes
+      - uses: actions/checkout@v4
+      - name: Récupérer et vérifier les fichiers de la version 33
         env:
           SITE_URL: https://gino-game-library.adept-rhino-8392.chatgpt.site
         run: |
           set -euo pipefail
-          mkdir -p dist
-          curl --fail --silent --show-error --location --retry 4 "$SITE_URL/" -o dist/index.html
-          curl --fail --silent --show-error --location --retry 4 "$SITE_URL/app.js" -o dist/app.js
-          curl --fail --silent --show-error --location --retry 4 "$SITE_URL/style.css" -o dist/style.css
-          curl --fail --silent --show-error --location --retry 4 "$SITE_URL/bibliotheque-jeux.json" -o dist/bibliotheque-jeux.json
-
           python3 - <<'PY'
-          import json
+          import hashlib
           import os
-          import re
           import time
-          import urllib.request
-          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
 
           base = os.environ["SITE_URL"].rstrip("/") + "/"
-          dist = Path("dist")
-          assets = {
-              "assets/platforms/nintendo.svg",
-              "assets/platforms/pc.svg",
-              "assets/platforms/playstation.svg",
-              "assets/platforms/xbox.svg",
-          }
+          manifest = Path(".github/site-v33.sha256").read_text().splitlines()
 
-          def collect(value):
-              if isinstance(value, dict):
-                  for item in value.values():
-                      collect(item)
-              elif isinstance(value, list):
-                  for item in value:
-                      collect(item)
-              elif isinstance(value, str):
-                  for match in re.findall(r"assets/[A-Za-z0-9._/-]+", value):
-                      assets.add(match)
-
-          collect(json.loads((dist / "bibliotheque-jeux.json").read_text(encoding="utf-8")))
-          for name in ("index.html", "app.js", "style.css"):
-              text = (dist / name).read_text(encoding="utf-8")
-              assets.update(re.findall(r"assets/[A-Za-z0-9._/-]+", text))
-
-          def download(path):
-              target = dist / path
-              target.parent.mkdir(parents=True, exist_ok=True)
-              request = urllib.request.Request(base + path, headers={"User-Agent": "Scr3nt-library-sync"})
+          def download(line):
+              expected, name = line.split("  ", 1)
+              target = Path(name)
+              assert not target.is_absolute() and ".." not in target.parts and target.parts[0] == "dist"
+              if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == expected:
+                  return
+              relative = target.relative_to("dist").as_posix()
+              url = base + ("" if relative == "index.html" else quote(relative)) + "?backup=33"
+              request = Request(url, headers={"User-Agent": "Scr3nt-Site-Backup"})
               for attempt in range(4):
                   try:
-                      with urllib.request.urlopen(request, timeout=60) as response:
-                          target.write_bytes(response.read())
-                      return path
+                      with urlopen(request, timeout=30) as response:
+                          data = response.read()
+                      if hashlib.sha256(data).hexdigest() != expected:
+                          raise ValueError(f"Hash mismatch: {relative}")
+                      break
                   except Exception:
                       if attempt == 3:
                           raise
                       time.sleep(2 ** attempt)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
 
-          with ThreadPoolExecutor(max_workers=16) as pool:
-              futures = {pool.submit(download, path): path for path in sorted(assets)}
-              for future in as_completed(futures):
-                  future.result()
-
-          print(f"{len(assets)} ressources téléchargées.")
+          with ThreadPoolExecutor(max_workers=12) as pool:
+              list(pool.map(download, manifest))
+          print(f"{len(manifest)} fichiers vérifiés.")
           PY
-
-      - name: Enregistrer la version synchronisée
+      - name: Commit et push de la sauvegarde
         run: |
           set -euo pipefail
+          sha256sum --check --quiet .github/site-v33.sha256
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist
-          if git diff --cached --quiet; then
-            echo "Le dépôt est déjà synchronisé."
-            exit 0
-          fi
-          git commit -m "Synchronise la version publique du site"
-          git push
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Sauvegarde La Caverne v33 avec Waltz and Jam et Hela"
+          git push origin HEAD:main
