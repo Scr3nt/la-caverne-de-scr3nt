@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/sync-site.yml
-      - .github/site-v33.sha256
+      - .github/site.sha256
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Récupérer et vérifier les fichiers de la version 33
+      - name: Récupérer et vérifier les fichiers de la version publiée
         env:
           SITE_URL: https://gino-game-library.adept-rhino-8392.chatgpt.site
         run: |
@@ -31,7 +31,7 @@ jobs:
           from urllib.request import Request, urlopen
 
           base = os.environ["SITE_URL"].rstrip("/") + "/"
-          manifest = Path(".github/site-v33.sha256").read_text().splitlines()
+          manifest = Path(".github/site.sha256").read_text().splitlines()
 
           def download(line):
               expected, name = line.split("  ", 1)
@@ -40,7 +40,7 @@ jobs:
               if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == expected:
                   return
               relative = target.relative_to("dist").as_posix()
-              url = base + ("" if relative == "index.html" else quote(relative)) + "?backup=33"
+              url = base + ("" if relative == "index.html" else quote(relative)) + "?backup=34"
               request = Request(url, headers={"User-Agent": "Scr3nt-Site-Backup"})
               for attempt in range(4):
                   try:
@@ -63,10 +63,10 @@ jobs:
       - name: Commit et push de la sauvegarde
         run: |
           set -euo pipefail
-          sha256sum --check --quiet .github/site-v33.sha256
+          sha256sum --check --quiet .github/site.sha256
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Sauvegarde La Caverne v33 avec Waltz and Jam et Hela"
+          git commit -m "Sauvegarde La Caverne"
           git push origin HEAD:main
