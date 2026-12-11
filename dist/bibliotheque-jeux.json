@@ -9052,6 +9052,102 @@
         "https://store.steampowered.com/app/3161310/"
       ],
       "releaseYear": 2026
+    },
+    {
+      "id": "added-tga26-kotor-remake",
+      "title": "Star Wars: Knights of the Old Republic Remake",
+      "hours": null,
+      "status": "todo",
+      "category": "Monde ouvert / RPG",
+      "image": "https://gino-game-library.adept-rhino-8392.chatgpt.site/assets/dec26-kotor-remake.webp",
+      "imageAsset": "assets/dec26-kotor-remake.webp",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSource": "https://i.ytimg.com/vi/hSjKQdxYSFI/maxresdefault.jpg",
+      "notes": "Remake du RPG Star Wars : créez votre personnage et choisissez votre voie dans l’Ancienne République. Date et durée à confirmer.",
+      "platforms": [
+        "playstation"
+      ],
+      "consoles": {
+        "playstation": [
+          "PS5"
+        ]
+      },
+      "platformSources": [
+        "https://www.youtube.com/watch?v=J2981jRKk0c",
+        "https://www.youtube.com/watch?v=hSjKQdxYSFI"
+      ],
+      "releaseYear": null
+    },
+    {
+      "id": "added-tga26-resident-evil-veronica",
+      "title": "Resident Evil Veronica",
+      "hours": null,
+      "status": "todo",
+      "category": "Survival horror",
+      "image": "https://gino-game-library.adept-rhino-8392.chatgpt.site/assets/dec26-resident-evil-veronica.webp",
+      "imageAsset": "assets/dec26-resident-evil-veronica.webp",
+      "imageWidth": 600,
+      "imageHeight": 900,
+      "imageSource": "https://image.api.playstation.com/vulcan/ap/rnd/202606/0600/c46df5aac2714dd0a38cc0837f888823dbe8e1eaaa166cf5.png",
+      "notes": "Remake de Resident Evil Code: Veronica. Claire et Chris Redfield sont au cœur d’une histoire réimaginée. Sortie annoncée pour 2027.",
+      "platforms": [
+        "playstation",
+        "xbox",
+        "nintendo",
+        "pc"
+      ],
+      "consoles": {
+        "playstation": [
+          "PS5"
+        ],
+        "xbox": [
+          "Xbox Series"
+        ],
+        "nintendo": [
+          "Switch 2"
+        ]
+      },
+      "platformSources": [
+        "https://www.playstation.com/fr-fr/games/resident-evil-veronica/",
+        "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Resident-Evil-Veronica-3134568.html",
+        "https://store.steampowered.com/app/4824610/",
+        "https://www.capcom.co.jp/ir/english/news/html/e260608.html"
+      ],
+      "releaseYear": 2027
+    },
+    {
+      "id": "added-tga26-judas",
+      "title": "Judas",
+      "hours": null,
+      "status": "todo",
+      "category": "Action / aventure",
+      "image": "https://gino-game-library.adept-rhino-8392.chatgpt.site/assets/dec26-judas.webp",
+      "imageAsset": "assets/dec26-judas.webp",
+      "imageWidth": 600,
+      "imageHeight": 900,
+      "imageSource": "https://cdn.cloudflare.steamstatic.com/steam/apps/388860/library_600x900_2x.jpg",
+      "notes": "FPS narratif solo de Ghost Story Games. À bord d’un vaisseau qui se désagrège, vos alliances peuvent faire la différence. « Friend or Foe » est le nom de la bande-annonce.",
+      "platforms": [
+        "playstation",
+        "xbox",
+        "pc"
+      ],
+      "consoles": {
+        "playstation": [
+          "PS5"
+        ],
+        "xbox": [
+          "Xbox Series"
+        ]
+      },
+      "platformSources": [
+        "https://www.ghoststorygames.com/games/judas/",
+        "https://www.playstation.com/fr-fr/games/judas/",
+        "https://store.steampowered.com/app/388860/",
+        "https://www.youtube.com/watch?v=R18F2B-ApPE"
+      ],
+      "releaseYear": null
     }
   ],
   "platformBasis": "Familles de plateformes, toutes générations ; portages et versions cloud inclus. Plateformes annoncées pour les jeux à venir. Liste vérifiée le 13 octobre 2026.",
