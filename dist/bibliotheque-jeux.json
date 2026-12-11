@@ -9148,6 +9148,32 @@
         "https://www.youtube.com/watch?v=R18F2B-ApPE"
       ],
       "releaseYear": null
+    },
+    {
+      "id": "added-tga26-it-takes-another-two",
+      "title": "It Takes Another Two",
+      "hours": null,
+      "status": "todo",
+      "category": "Coop",
+      "image": "https://gino-game-library.adept-rhino-8392.chatgpt.site/assets/dec26-it-takes-another-two.webp",
+      "imageAsset": "assets/dec26-it-takes-another-two.webp",
+      "imageWidth": 600,
+      "imageHeight": 900,
+      "imageSource": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2614/9e31755cf049d16ee9ce8ec19853bb2176d0233dcadb0e88.png",
+      "notes": "Cody et sa fille Rose s’aventurent au-delà de chez eux dans une nouvelle aventure à deux signée Hazelight. Sortie annoncée pour 2028.",
+      "platforms": [
+        "playstation"
+      ],
+      "consoles": {
+        "playstation": [
+          "PS5"
+        ]
+      },
+      "platformSources": [
+        "https://store.playstation.com/fr-fr/concept/10018778",
+        "https://www.youtube.com/watch?v=c5oHb1s-aiQ"
+      ],
+      "releaseYear": 2028
     }
   ],
   "platformBasis": "Familles de plateformes, toutes générations ; portages et versions cloud inclus. Plateformes annoncées pour les jeux à venir. Liste vérifiée le 13 octobre 2026.",
